@@ -2,13 +2,15 @@
 
 Guia completo: [../README.md](../README.md)
 
+Status em 16/12/2026: **EM ANDAMENTO — código pronto e enviado ao fork; falta a chave de API para ingerir e testar o chat.**
+
 ## 2. Pré-requisitos
-- [ ] Python 3.10+
-- [ ] Docker e Docker Compose
-- [ ] Conta na plataforma Full Cycle
+- [x] Python 3.10+ (3.12.3 no WSL Dataprev)
+- [x] Docker e Docker Compose (Docker Engine 29.9.3; crbveiga adicionado ao grupo docker)
+- [x] Conta na plataforma Full Cycle
 - [ ] Acesso às aulas do módulo Desafios Técnicos - MBA IA
-- [ ] Chave de API OpenAI ou Gemini
-- [ ] Conta GitHub crbveigati
+- [ ] Chave de API OpenAI ou Gemini — BLOQUEADO: sem chave; .env tem OPENAI_API_KEY=COLOQUE_SUA_CHAVE_AQUI
+- [x] Conta GitHub crbveigati
 
 ## 3. Aulas
 - [ ] Como funciona este módulo (Desafios Técnicos)
@@ -29,28 +31,30 @@ Guia completo: [../README.md](../README.md)
 - [ ] Primeira resposta com RAG
 
 ## 4. Ambiente
-- [ ] Fork do template para crbveigati (pendente: fork ainda não existe)
-- [ ] Clone do fork nesta pasta
-- [ ] `python3 -m venv venv` e `source venv/bin/activate`
-- [ ] `pip install -r requirements.txt`
-- [ ] `docker compose up -d`
-- [ ] `cp .env.example .env` e preencher a chave (`.env` no `.gitignore`)
-- [ ] Implementar `src/ingest.py` e rodar `python src/ingest.py`
-- [ ] Implementar `src/search.py`
-- [ ] Implementar `src/chat.py` e rodar `python src/chat.py`
+- [x] Fork do template para crbveigati (https://github.com/crbveigati/mba-ia-desafio-ingestao-busca)
+- [x] Clone nesta pasta (mba-ia-desafio-ingestao-busca/; origin = fork, upstream = devfullcycle)
+- [x] `python3 -m venv venv` e `source venv/bin/activate`
+- [x] `pip install -r requirements.txt` (pip check: sem conflitos)
+- [x] `docker compose up -d` (postgres_rag na porta 5433 do host, porque a 5432 já está ocupada no Windows; extensão vector 1.0.0 ativa; pg_isready OK)
+- [x] `.env` criado a partir do `.env.example` (`.env` no `.gitignore`) — chave é placeholder
+- [x] Implementar `src/ingest.py`
+- [ ] Rodar `python src/ingest.py` — BLOQUEADO: openai.AuthenticationError 401 invalid_api_key (placeholder). PDF lido: 34 páginas, 67 chunks.
+- [x] Implementar `src/search.py`
+- [x] Implementar `src/chat.py`
+- [ ] Rodar `python src/chat.py` com resposta — BLOQUEADO: mesma 401
 
 ## 5. Entrega
-- [ ] Estrutura obrigatória completa (docker-compose.yml, requirements.txt, .env.example, src/ingest.py, src/search.py, src/chat.py, document.pdf, README.md)
-- [ ] Chunks 1000 / overlap 150
-- [ ] `similarity_search_with_score` com k=10
-- [ ] Prompt fixo com o fallback "Não tenho informações necessárias para responder sua pergunta."
-- [ ] Chat via CLI funcionando
-- [ ] Teste manual: pergunta dentro do PDF
-- [ ] Teste manual: pergunta fora do PDF
-- [ ] README com instruções de execução
-- [ ] Nenhum segredo no repositório
-- [ ] Push para o repositório público no GitHub
+- [x] Estrutura obrigatória completa
+- [x] Chunks 1000 / overlap 150
+- [x] `similarity_search_with_score` com k=10
+- [x] Prompt fixo com o fallback "Não tenho informações necessárias para responder sua pergunta."
+- [ ] Chat via CLI funcionando — BLOQUEADO: chave de API
+- [ ] Teste manual: pergunta dentro do PDF ("Qual o faturamento da empresa Alfa Energia S.A.?" — esperado R$ 722.875.391,46) — BLOQUEADO: 401
+- [ ] Teste manual: pergunta fora do PDF ("Qual é a capital da França?") — BLOQUEADO: 401
+- [x] README com instruções de execução (COMO_EXECUTAR.md + aviso no topo do README)
+- [x] Nenhum segredo no repositório (varredura feita antes do push)
+- [x] Push para o repositório público no GitHub (commit 6c7c6b2 em main)
 - [ ] Entrega na plataforma (feita pelo Carlos)
 
 ## Anotações
-- 
+- Para destravar: colocar a chave real no .env (OPENAI_API_KEY=... ou LLM_PROVIDER=gemini + GOOGLE_API_KEY=...), depois `python src/ingest.py` e `python src/chat.py`.
